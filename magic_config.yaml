@@ -1,0 +1,43 @@
+# MagicConfig default
+# black_box: if false, logging (MagicWindow) is enabled (OPEN_WINDOW=True).
+# if true, OPEN_WINDOW will be disabled.
+black_box: false
+
+# Model identity / architecture hints (informational; used to compute expected sizes)
+model:
+  name: "MAGIC"
+  d_model: 512
+  num_layers: 8
+  num_heads: 8
+  vocab_size: 50257
+
+# Global parameter caps (guides tools/serving)
+# max_total_params: estimate of the maximum number of parameters the model *could* have (for capacity planning)
+# inference_param_budget: number of parameters allowed for *this* inference session (<= max_total_params recommended).
+#max_total_params: null
+#inference_param_budget: 20000000  # allow 20M params at inference
+
+# Optional per-weight limits (string keys map to named submodules or patterns).
+# You can use exact module path strings (e.g., "transformer.blocks.0.attn.q_proj") or
+# simple prefixes. Values are integer max param counts for those weight blocks.
+#per_weight_max_params:
+#  "transformer.blocks.*.self_attn": 2000000
+#  "transformer.blocks.*.ffn": 4000000
+
+# Pruning/enforcement behavior: safe default does not mutate weights.
+# If enforce_prune: true -> attempt to prune to inference_param_budget (destructive)
+# prune_method: one of 'l1', 'random'. 'l1' uses magnitude pruning.
+enforce_prune: false
+prune_method: "l1"
+
+# Runtime / inference options
+inference:
+  device: "cpu"
+  batch_size: 1
+  max_sequence_length: 8000
+
+# Logging & monitoring
+logging:
+  level: "INFO"
+  log_dir: "./logs"
+
